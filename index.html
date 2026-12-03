@@ -1,0 +1,249 @@
+<!-- ... existing code ... -->
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider">
+          Case Study Demo
+        </span>
+        <span>All clinics, practitioners, schedules, and booking confirmations are realistic illustrative placeholder data.</span>
+      </div>
+      <button type="button" id="dismissBannerBtn" class="text-slate-400 hover:text-white text-xs font-medium underline underline-offset-2 p-1">
+<!-- ... existing code ... -->
+        <!-- Step 1: Discipline & Practitioner -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bookingProfession" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Profession
+            </label>
+            <select id="bookingProfession" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="dental">Dentists — Northstar Dental &amp; Implant Studio</option>
+              <option value="medical">Doctors — Veridian Family &amp; Preventive Clinic</option>
+              <option value="beauty">Cosmetologists — Atelier Solis Cosmetology &amp; Skin Studio</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="bookingPractitioner" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Specialist
+            </label>
+<!-- ... existing code ... -->
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-semibold text-slate-800">Care&amp;Craft Platform</span>
+        <span>·</span>
+        <span>Illustrative Case-Study Prototype for Dentists, Doctors &amp; Cosmetologists</span>
+      </div>
+      <div>
+        <span>Sample data only — no real medical or personal records are stored.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Modal -->
+<!-- ... existing code ... -->
+    // =========================================================================
+    // 1. REALISTIC CASE-STUDY DATA (Dentists, Doctors, Cosmetologists)
+    // =========================================================================
+    const PROFESSIONS = {
+      all: {
+        id: 'all',
+        label: 'All Specialists',
+        shortLabel: 'All Disciplines',
+        badge: 'Multi-Disciplinary Care & Cosmetology Directory',
+        title: 'Modern clinical and aesthetic care across <span class="text-teal-700">dentistry, medicine, and cosmetology.</span>',
+        subtitle: 'Switch between Dentists, Doctors, and Cosmetologists to tailor practitioner profiles, treatment menus, clinic/studio hours, and appointment requests.',
+        bookLabel: 'Book an Appointment',
+        practiceName: 'Care & Craft Collective (Case Study)',
+        practiceTagline: 'Dental Studio · Preventive Clinic · Cosmetology & Skin Studio',
+        heroImage: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
+        videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        accentClasses: {
+          pillBg: 'bg-teal-50 text-teal-800 border-teal-200',
+          btnBg: 'bg-teal-600 hover:bg-teal-700',
+          iconBg: 'bg-teal-600'
+        },
+        specialistsHeading: 'Featured Specialists Across All Disciplines',
+        specialistsSubheading: 'Browse restorative dentists, preventive physicians, and licensed cosmetologists—each with realistic case-study availability.',
+        servicesHeading: 'Popular Services & Treatments',
+        hoursHeading: 'Collective Operating Hours',
+        hours: [
+          { day: 'Monday – Friday', time: '08:30 AM – 07:30 PM' },
+          { day: 'Saturday', time: '09:00 AM – 05:00 PM' },
+          { day: 'Sunday', time: 'By Appointment (Select Suites)' }
+        ],
+        highlights: [
+          'Unified digital intake & appointment request flow',
+          'Transparent session durations & illustrative pricing',
+          'Calm, accessible spaces designed around comfort'
+        ],
+        previewTitle: 'Inside Modern Clinical & Cosmetology Spaces',
+        previewDescription: 'Preview how each discipline blends calm environments, structured consultations, and attentive follow-up care.'
+      },
+      dental: {
+        id: 'dental',
+        label: 'Dentists',
+<!-- ... existing code ... -->
+        highlights: [
+          '30- to 45-minute unhurried diagnostic & wellness visits',
+          'Clear lab panel walkthroughs & actionable prevention plans',
+          'Convenient in-person & video follow-up options'
+        ],
+        previewTitle: 'Inside Veridian Family & Preventive Clinic',
+        previewDescription: 'Designed for calm clinical conversations, structured health summaries, and proactive long-term care.'
+      },
+      beauty: {
+        id: 'beauty',
+        label: 'Cosmetologists',
+        shortLabel: 'Cosmetology Studio',
+        badge: 'Atelier Solis Cosmetology & Skin Studio · Case Study',
+        title: 'Targeted cosmetology, <span class="text-rose-700">skin renewal, and brow care.</span>',
+        subtitle: 'Atelier Solis Cosmetology & Skin Studio combines custom skin therapies, brow architecture, and restorative aesthetic treatments in a calm, clinical-grade studio.',
+        bookLabel: 'Book Cosmetology Session',
+        practiceName: 'Atelier Solis Cosmetology & Skin Studio',
+        practiceTagline: 'Aesthetic Cosmetology, Brow Architecture & Skin Renewal',
+        heroImage: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
+        videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+        accentClasses: {
+          pillBg: 'bg-rose-50 text-rose-800 border-rose-200',
+          btnBg: 'bg-rose-700 hover:bg-rose-800',
+          iconBg: 'bg-rose-700'
+        },
+        specialistsHeading: 'Atelier Solis Cosmetologists',
+        specialistsSubheading: 'Licensed cosmetologists specializing in skin resurfacing, brow lamination, barrier rituals, and event styling.',
+        servicesHeading: 'Cosmetology & Aesthetic Treatments',
+        hoursHeading: 'Atelier Solis Studio Hours',
+        hours: [
+          { day: 'Tuesday – Friday', time: '10:00 AM – 08:00 PM' },
+          { day: 'Saturday', time: '09:00 AM – 06:00 PM' },
+          { day: 'Sunday – Monday', time: 'Closed' }
+        ],
+        highlights: [
+          'In-depth skin-type, tone & tolerance consultations',
+          'Evidence-backed active & barrier-supportive protocols',
+          'Structured maintenance schedules & home-care guidance'
+        ],
+        previewTitle: 'Inside Atelier Solis Cosmetology & Skin Studio',
+        previewDescription: 'Clean lighting, ergonomic treatment beds, and quiet suites built for focused cosmetology care.'
+      }
+    };
+
+    const PRACTITIONERS = [
+<!-- ... existing code ... -->
+      {
+        id: 'claire-lindholm',
+        profession: 'medical',
+        practice: 'Veridian Family & Preventive Clinic',
+        name: 'Dr. Claire Lindholm, MD',
+        role: 'Cardiometabolic & Executive Health',
+        experience: '10 yrs experience',
+        availability: 'week',
+        nextSlot: 'Thu, 11:15 AM',
+        bio: 'Helps patients interpret blood panels, metabolic markers, sleep/stress patterns, and travel health readiness.',
+        specialties: ['Metabolic & Lab Review', 'Travel & Vaccination Consult', 'Cardiometabolic'],
+        photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80'
+      },
+
+      // Cosmetologists
+      {
+        id: 'elena-rostova',
+        profession: 'beauty',
+        practice: 'Atelier Solis Cosmetology & Skin Studio',
+        name: 'Elena Rostova',
+        role: 'Senior Cosmetologist & Color Specialist',
+        experience: '8 yrs experience',
+        availability: 'today',
+        nextSlot: 'Today, 5:00 PM',
+        bio: 'Provides tailored hair-color cosmetology, tonal glosses, and scalp-safe styling matched to client goals.',
+        specialties: ['Color Cosmetology & Gloss', 'Occasion Styling', 'Tone & Shine'],
+        photo: 'https://images.unsplash.com/photo-1580618672540-eb1a21149d97?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'maya-chen',
+        profession: 'beauty',
+        practice: 'Atelier Solis Cosmetology & Skin Studio',
+        name: 'Maya Chen',
+        role: 'Aesthetic Cosmetologist & Brow Specialist',
+        experience: '7 yrs experience',
+        availability: 'week',
+        nextSlot: 'Wed, 1:30 PM',
+        bio: 'Focuses on brow lamination, lash lifting, and calming skin-barrier facials for sensitive and reactive skin.',
+        specialties: ['Brow Lamination & Tint', 'Barrier Facial Therapy', 'Lash Lift'],
+        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const SERVICES = [
+<!-- ... existing code ... -->
+      {
+        id: 'travel-vaccines',
+        profession: 'medical',
+        title: 'Travel & Vaccination Consult',
+        duration: '30 min',
+        price: '$110 est.',
+        summary: 'Destination-specific immunization guidance, itinerary risk review, and travel health kit advice.'
+      },
+
+      // Cosmetology Services
+      {
+        id: 'balayage-gloss',
+        profession: 'beauty',
+        title: 'Custom Color & Gloss Session',
+        duration: '150 min',
+        price: '$240 est.',
+        summary: 'Tailored lightening and conditioning gloss formulated for even tone and shine.'
+      },
+      {
+        id: 'brow-lamination',
+        profession: 'beauty',
+        title: 'Brow Lamination & Tint',
+        duration: '45 min',
+        price: '$85 est.',
+        summary: 'Structured brow shaping, lifting, and custom tinting for balanced facial framing.'
+      },
+      {
+        id: 'barrier-facial',
+        profession: 'beauty',
+        title: 'Barrier Facial Therapy',
+        duration: '60 min',
+        price: '$135 est.',
+        summary: 'Soothing cleanse, hydrating infusion, and gentle massage to calm skin texture.'
+      },
+      {
+        id: 'bridal-styling',
+        profession: 'beauty',
+        title: 'Event & Occasion Cosmetology',
+        duration: '75 min',
+        price: '$160 est.',
+        summary: 'Long-wear styling and makeup preparation tailored to event lighting and schedule.'
+      }
+    ];
+
+    const TIME_SLOTS = ['09:30 AM', '11:15 AM', '02:30 PM', '04:45 PM'];
+<!-- ... existing code ... -->
+      const statsData =
+        prof.id === 'dental'
+          ? [
+              { val: '2 Clinicians', lbl: 'DDS & DMD Specialists' },
+              { val: '3D Digital', lbl: 'Scans & Aligners' },
+              { val: '4 Core Care', lbl: 'Restorative & Hygiene' }
+            ]
+          : prof.id === 'medical'
+          ? [
+              { val: '2 Physicians', lbl: 'Internal & Preventive' },
+              { val: 'In-Person + Video', lbl: 'Flexible Consults' },
+              { val: 'Evidence-Led', lbl: 'Lab & Risk Reviews' }
+            ]
+          : prof.id === 'beauty'
+          ? [
+              { val: '2 Cosmetologists', lbl: 'Skin, Brows & Color' },
+              { val: 'Tailored Plans', lbl: 'Custom Protocols' },
+              { val: 'Barrier-First', lbl: 'Gentle Techniques' }
+            ]
+          : [
+              { val: '6 Specialists', lbl: 'Dental, Medical & Cosmetology' },
+              { val: '12 Services', lbl: 'Structured Care Menu' },
+              { val: 'Instant Request', lbl: 'Live Slot Preview' }
+            ];
+
+      document.getElementById('heroStats').innerHTML = statsData
+<!-- ... existing code ... -->
