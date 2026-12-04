@@ -1,22 +1,367 @@
-<!-- ... existing code ... -->
-      <div class="flex items-center gap-2">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care & Craft Collective — Dentists, Doctors & Cosmetologists</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Instrument Serif"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+    body {
+      background-color: #faf9f6;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Illustrative Case Study Notice Banner -->
+  <div id="demoBanner" class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 flex-wrap">
         <span class="inline-flex items-center rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider">
           Case Study Demo
         </span>
-        <span>All clinics, practitioners, schedules, and booking confirmations are realistic illustrative placeholder data.</span>
+        <span>Illustrative multi-discipline clinical &amp; aesthetic booking platform. All practitioners, schedules, and booking confirmations are realistic sample data.</span>
       </div>
-      <button type="button" id="dismissBannerBtn" class="text-slate-400 hover:text-white text-xs font-medium underline underline-offset-2 p-1">
-<!-- ... existing code ... -->
-        <!-- Step 1: Discipline & Practitioner -->
+      <button type="button" id="dismissBannerBtn" class="text-slate-400 hover:text-white text-xs font-medium underline underline-offset-2 p-1.5 shrink-0">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-[#faf9f6]/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div id="brandLogoBox" class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm transition-colors duration-300">
+          <!-- Brand Mark SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18M3 12h18" />
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.35" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-2xl tracking-tight text-slate-900 block leading-none">Care &amp; Craft</span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 block mt-0.5">Clinical &amp; Aesthetic Studio</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600" aria-label="Primary Navigation">
+        <a href="#specialists" class="hover:text-slate-900 transition-colors">Specialists</a>
+        <a href="#services" class="hover:text-slate-900 transition-colors">Treatments &amp; Fees</a>
+        <a href="#suite-tour" class="hover:text-slate-900 transition-colors">Suite Preview</a>
+        <a href="#hours-info" class="hover:text-slate-900 transition-colors">Hours &amp; Standards</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="navBookBtn" class="rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold px-4 py-2.5 shadow-sm transition-all duration-200 cursor-pointer">
+          Book Appointment
+        </button>
+      </div>
+    </div>
+
+    <!-- Profession Switcher Bar -->
+    <div class="border-t border-slate-200/70 bg-white/75">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-2" role="tablist" aria-label="Select Clinical Specialty" id="professionTabs">
+          <!-- Dynamically populated -->
+        </div>
+        <span class="hidden lg:inline-flex items-center gap-2 text-xs font-medium text-slate-500 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Same-week consultation slots open
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 animate-fade-up" id="heroContent">
+            <div id="heroBadge" class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1.5 text-xs font-semibold text-teal-800 mb-5">
+              <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+              <span>Multi-Disciplinary Care &amp; Cosmetology Directory</span>
+            </div>
+
+            <h1 id="heroTitle" class="font-display text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.06] mb-5">
+              Modern clinical and aesthetic care across <span class="text-teal-700 italic">dentistry, medicine, and cosmetology.</span>
+            </h1>
+
+            <p id="heroSubtitle" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8">
+              Switch between Dentists, Doctors, and Cosmetologists to explore specialist credentials, transparent treatment durations, live suite previews, and instant appointment requests.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 mb-10">
+              <button type="button" id="heroPrimaryBookBtn" class="rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-3.5 text-sm sm:text-base shadow-sm transition-all cursor-pointer">
+                Book an Appointment
+              </button>
+              <a href="#services" class="rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-6 py-3.5 text-sm sm:text-base transition-colors">
+                Explore Treatments
+              </a>
+            </div>
+
+            <!-- Dynamic Stats Strip -->
+            <div id="heroStats" class="grid grid-cols-3 gap-4 pt-7 border-t border-slate-200/90 max-w-xl">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Spotlight Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 p-6 sm:p-7 relative overflow-hidden">
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span id="spotlightPracticeTag" class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-lg">
+                  Care &amp; Craft Collective
+                </span>
+                <span class="text-xs font-medium text-slate-500">Case Study Spotlight</span>
+              </div>
+
+              <!-- Self-Contained Custom SVG Clinical Illustration -->
+              <div id="heroIllustrationWrap" class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 mb-5 flex items-center justify-center min-h-[210px]">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="space-y-3.5">
+                <div class="flex items-start justify-between gap-4 pb-3.5 border-b border-slate-100">
+                  <div>
+                    <span class="text-xs text-slate-500 block">Featured Lead Specialist</span>
+                    <strong id="spotlightLeadName" class="text-base font-bold text-slate-900">Dr. Henrik Lindholm, DDS</strong>
+                    <span id="spotlightLeadRole" class="text-xs text-slate-600 block">Restorative &amp; Digital Implant Dentistry</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="text-xs text-slate-500 block">Typical Visit</span>
+                    <strong id="spotlightDuration" class="text-sm font-bold text-slate-900">45 – 60 min</strong>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-600">
+                  <span id="spotlightHours" class="font-medium">Mon – Fri: 08:30 AM – 07:30 PM</span>
+                  <button type="button" id="spotlightQuickBookBtn" class="font-bold text-teal-700 hover:underline cursor-pointer">
+                    Quick Book →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialists Directory -->
+    <section id="specialists" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">Practitioner Directory</span>
+            <h2 id="specialistsHeading" class="font-display text-3xl sm:text-4xl text-slate-900">Featured Specialists Across All Disciplines</h2>
+            <p id="specialistsSubheading" class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+              Browse restorative dentists, preventive physicians, and licensed cosmetologists—each with verified credentials and next-available appointment windows.
+            </p>
+          </div>
+
+          <!-- Availability Filter Pill -->
+          <div class="flex items-center gap-2 self-start md:self-auto">
+            <label for="availFilter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Availability:</label>
+            <select id="availFilter" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="all">All Upcoming Slots</option>
+              <option value="today">Available Today</option>
+              <option value="week">This Week</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="practitionersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Treatments Menu -->
+    <section id="services" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">Clinical &amp; Aesthetic Menu</span>
+          <h2 id="servicesHeading" class="font-display text-3xl sm:text-4xl text-slate-900">Popular Services &amp; Treatments</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Transparent session durations and illustrative case-study estimates. Select any service to pre-fill your appointment request.
+          </p>
+        </div>
+
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Practice & Suite Tour (HTML5 Canvas Animated Visualizer) -->
+    <section id="suite-tour" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-5 space-y-5">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold text-teal-300">
+                Interactive Suite Visualizer
+              </span>
+              <h2 id="previewTitle" class="font-display text-3xl sm:text-4xl text-white leading-tight">
+                Inside Modern Clinical &amp; Cosmetology Spaces
+              </h2>
+              <p id="previewDescription" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Explore how each discipline pairs acoustic calm, ergonomic treatment suites, and structured diagnostic workflows.
+              </p>
+
+              <!-- Suite Selector Pills -->
+              <div class="flex flex-wrap gap-2 pt-1" id="suiteTourTabs">
+                <button type="button" data-suite="dental" class="suite-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white transition-colors cursor-pointer">
+                  Dental Suite
+                </button>
+                <button type="button" data-suite="medical" class="suite-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-colors cursor-pointer">
+                  Medical Consult Room
+                </button>
+                <button type="button" data-suite="beauty" class="suite-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-colors cursor-pointer">
+                  Cosmetology Studio
+                </button>
+              </div>
+
+              <ul id="suiteSpecsList" class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-300 border-t border-white/10">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl overflow-hidden border border-white/15 bg-slate-950 relative">
+                <canvas id="suiteCanvas" class="w-full h-[270px] sm:h-[330px] block"></canvas>
+                <div class="px-4 py-3 bg-slate-950/90 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                  <span id="canvasCaption">Live Ambient Room Telemetry &amp; Layout Preview — Northstar Dental Suite 01</span>
+                  <button type="button" id="toggleCanvasMotionBtn" class="text-teal-300 hover:text-teal-200 font-semibold cursor-pointer">
+                    Pause Motion
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operating Hours & Clinical Standards -->
+    <section id="hours-info" class="pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Hours Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">Schedule</span>
+            <h3 id="hoursHeading" class="font-display text-2xl sm:text-3xl text-slate-900 mb-5">Collective Operating Hours</h3>
+            <div id="hoursList" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Patient Experience & Standards Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">Patient &amp; Client Experience</span>
+              <h3 class="font-display text-2xl sm:text-3xl text-slate-900 mb-5">What to Expect at Your Visit</h3>
+              <ul id="highlightsList" class="space-y-3 text-sm text-slate-700">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+              <span class="text-xs text-slate-500">Need help choosing the right specialist?</span>
+              <button type="button" id="bottomBookBtn" class="text-sm font-bold text-teal-700 hover:text-teal-800 cursor-pointer">
+                Request a Consultation →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+        <span class="font-display text-lg text-slate-900">Care &amp; Craft Platform</span>
+        <span>·</span>
+        <span>Illustrative Case-Study Prototype for Dentists, Doctors &amp; Cosmetologists</span>
+      </div>
+      <div class="text-xs text-slate-400">
+        Sample data only — no real medical or personal records are stored.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Appointment Booking Modal -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl overflow-hidden my-auto animate-fade-up">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-teal-700 block">Online Scheduling Request</span>
+          <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl text-slate-900">Book an Appointment</h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center cursor-pointer" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <!-- Booking Form -->
+      <form id="bookingForm" class="p-6 space-y-4" novalidate>
+        <div id="formErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium px-4 py-3"></div>
+
+        <!-- Step 1: Discipline & Specialist -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="bookingProfession" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-              Profession
+              Specialty
             </label>
-            <select id="bookingProfession" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="dental">Dentists — Northstar Dental &amp; Implant Studio</option>
-              <option value="medical">Doctors — Veridian Family &amp; Preventive Clinic</option>
-              <option value="beauty">Cosmetologists — Atelier Solis Cosmetology &amp; Skin Studio</option>
+            <select id="bookingProfession" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="dental">Dentists — Northstar Dental Studio</option>
+              <option value="medical">Doctors — Veridian Preventive Clinic</option>
+              <option value="beauty">Cosmetologists — Atelier Solis Studio</option>
             </select>
           </div>
 
@@ -24,46 +369,125 @@
             <label for="bookingPractitioner" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
               Specialist
             </label>
-<!-- ... existing code ... -->
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-      <div class="flex items-center gap-2">
-        <span class="font-display font-semibold text-slate-800">Care&amp;Craft Platform</span>
-        <span>·</span>
-        <span>Illustrative Case-Study Prototype for Dentists, Doctors &amp; Cosmetologists</span>
-      </div>
-      <div>
-        <span>Sample data only — no real medical or personal records are stored.</span>
+            <select id="bookingPractitioner" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2: Service & Date -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bookingService" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Treatment / Service
+            </label>
+            <select id="bookingService" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div>
+            <label for="bookingDate" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Preferred Date
+            </label>
+            <input type="date" id="bookingDate" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <!-- Step 3: Time Slot Pills -->
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Preferred Time Window</span>
+          <div id="timeSlotsWrap" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Step 4: Patient Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="patientName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Your Full Name *
+            </label>
+            <input type="text" id="patientName" placeholder="e.g., Ani Petrosyan" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div>
+            <label for="patientContact" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Phone or Email *
+            </label>
+            <input type="text" id="patientContact" placeholder="e.g., ani@example.com" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <div>
+          <label for="patientNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Reason for Visit / Notes (Optional)
+          </label>
+          <textarea id="patientNotes" rows="2" placeholder="Any symptoms, skin sensitivities, or preferred consultation format..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" id="cancelModalBtn" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-4 py-2.5 text-sm cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="submitBookingBtn" class="rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 text-sm shadow-sm cursor-pointer">
+            Confirm Request
+          </button>
+        </div>
+      </form>
+
+      <!-- Booking Confirmation State -->
+      <div id="bookingConfirmation" class="hidden p-6 sm:p-8 text-center space-y-5">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-bold">
+          ✓
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Illustrative Request Confirmed</span>
+          <h4 class="font-display text-3xl text-slate-900 mt-1">Appointment Slot Reserved</h4>
+          <p class="text-xs text-slate-500 mt-1">Reference ID: <strong id="confirmRefCode" class="text-slate-800">CC-2026-841</strong></p>
+        </div>
+
+        <div id="confirmSummaryCard" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-sm space-y-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button type="button" id="bookAnotherBtn" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-4 py-2.5 text-sm cursor-pointer">
+            Book Another Visit
+          </button>
+          <button type="button" id="doneConfirmBtn" class="rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 text-sm cursor-pointer">
+            Done
+          </button>
+        </div>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <!-- Interactive Booking Modal -->
-<!-- ... existing code ... -->
+  <script>
     // =========================================================================
     // 1. REALISTIC CASE-STUDY DATA (Dentists, Doctors, Cosmetologists)
     // =========================================================================
     const PROFESSIONS = {
       all: {
         id: 'all',
-        label: 'All Specialists',
-        shortLabel: 'All Disciplines',
+        label: 'All Specialties',
         badge: 'Multi-Disciplinary Care & Cosmetology Directory',
-        title: 'Modern clinical and aesthetic care across <span class="text-teal-700">dentistry, medicine, and cosmetology.</span>',
-        subtitle: 'Switch between Dentists, Doctors, and Cosmetologists to tailor practitioner profiles, treatment menus, clinic/studio hours, and appointment requests.',
+        title: 'Modern clinical and aesthetic care across <span class="text-teal-700 italic">dentistry, medicine, and cosmetology.</span>',
+        subtitle: 'Switch between Dentists, Doctors, and Cosmetologists to explore specialist credentials, transparent treatment durations, live suite previews, and instant appointment requests.',
         bookLabel: 'Book an Appointment',
-        practiceName: 'Care & Craft Collective (Case Study)',
-        practiceTagline: 'Dental Studio · Preventive Clinic · Cosmetology & Skin Studio',
-        heroImage: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
-        videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-        accentClasses: {
-          pillBg: 'bg-teal-50 text-teal-800 border-teal-200',
-          btnBg: 'bg-teal-600 hover:bg-teal-700',
-          iconBg: 'bg-teal-600'
+        practiceTag: 'Care & Craft Collective',
+        leadName: 'Dr. Henrik Lindholm, DDS',
+        leadRole: 'Restorative & Digital Implant Dentistry',
+        typicalDuration: '30 – 90 min',
+        hoursSummary: 'Mon – Sat: 08:30 AM – 07:30 PM',
+        accent: {
+          bg: 'bg-teal-700',
+          hover: 'hover:bg-teal-800',
+          badge: 'border-teal-200 bg-teal-50 text-teal-800',
+          text: 'text-teal-700'
         },
         specialistsHeading: 'Featured Specialists Across All Disciplines',
-        specialistsSubheading: 'Browse restorative dentists, preventive physicians, and licensed cosmetologists—each with realistic case-study availability.',
+        specialistsSubheading: 'Browse restorative dentists, preventive physicians, and licensed cosmetologists—each with verified credentials and next-available appointment windows.',
         servicesHeading: 'Popular Services & Treatments',
         hoursHeading: 'Collective Operating Hours',
         hours: [
@@ -72,44 +496,103 @@
           { day: 'Sunday', time: 'By Appointment (Select Suites)' }
         ],
         highlights: [
-          'Unified digital intake & appointment request flow',
-          'Transparent session durations & illustrative pricing',
-          'Calm, accessible spaces designed around comfort'
+          'Unified digital intake & appointment request flow across all three specialties',
+          'Transparent session durations & illustrative pricing prior to booking',
+          'Calm, accessible suites engineered around patient and client comfort'
         ],
         previewTitle: 'Inside Modern Clinical & Cosmetology Spaces',
-        previewDescription: 'Preview how each discipline blends calm environments, structured consultations, and attentive follow-up care.'
+        previewDescription: 'Explore how each discipline pairs acoustic calm, ergonomic treatment suites, and structured diagnostic workflows.'
       },
       dental: {
         id: 'dental',
         label: 'Dentists',
-<!-- ... existing code ... -->
+        badge: 'Northstar Dental & Implant Studio · Case Study',
+        title: 'Precision restorative &amp; <span class="text-sky-700 italic">preventive dental care.</span>',
+        subtitle: 'Northstar Dental & Implant Studio combines 3D intraoral scanning, gentle periodontal hygiene, and minimally invasive aesthetic dentistry.',
+        bookLabel: 'Book Dental Visit',
+        practiceTag: 'Northstar Dental Studio',
+        leadName: 'Dr. Henrik Lindholm, DDS',
+        leadRole: 'Restorative & Digital Implant Dentistry',
+        typicalDuration: '45 – 60 min',
+        hoursSummary: 'Mon – Fri: 08:30 AM – 06:30 PM',
+        accent: {
+          bg: 'bg-sky-700',
+          hover: 'hover:bg-sky-800',
+          badge: 'border-sky-200 bg-sky-50 text-sky-800',
+          text: 'text-sky-700'
+        },
+        specialistsHeading: 'Northstar Dental Clinicians',
+        specialistsSubheading: 'Experienced general, restorative, and orthodontic dentists using low-radiation digital imaging.',
+        servicesHeading: 'Dental & Oral Health Treatments',
+        hoursHeading: 'Northstar Dental Hours',
+        hours: [
+          { day: 'Monday – Friday', time: '08:30 AM – 06:30 PM' },
+          { day: 'Saturday', time: '09:00 AM – 03:00 PM' },
+          { day: 'Sunday', time: 'Closed (Emergency Triage On-Call)' }
+        ],
         highlights: [
-          '30- to 45-minute unhurried diagnostic & wellness visits',
-          'Clear lab panel walkthroughs & actionable prevention plans',
-          'Convenient in-person & video follow-up options'
+          'Radiation-reduced 3D digital diagnostics & intraoral camera walkthroughs',
+          'Clear, itemized treatment plans before any restorative procedure begins',
+          'Comfort-focused local anesthesia & noise-dampened dental suites'
+        ],
+        previewTitle: 'Inside Northstar Dental & Implant Studio',
+        previewDescription: 'Ergonomic dental suites equipped with digital imaging displays, HEPA air filtration, and daylight-balanced lighting.'
+      },
+      medical: {
+        id: 'medical',
+        label: 'Doctors',
+        badge: 'Veridian Family & Preventive Clinic · Case Study',
+        title: 'Unhurried internal &amp; <span class="text-emerald-700 italic">preventive medical care.</span>',
+        subtitle: 'Veridian Family & Preventive Clinic focuses on thorough diagnostic consultations, cardiometabolic health, and proactive longevity planning.',
+        bookLabel: 'Book Doctor Consultation',
+        practiceTag: 'Veridian Preventive Clinic',
+        leadName: 'Dr. Claire Lindholm, MD',
+        leadRole: 'Internal & Cardiometabolic Medicine',
+        typicalDuration: '30 – 45 min',
+        hoursSummary: 'Mon – Fri: 08:00 AM – 06:00 PM',
+        accent: {
+          bg: 'bg-emerald-700',
+          hover: 'hover:bg-emerald-800',
+          badge: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+          text: 'text-emerald-700'
+        },
+        specialistsHeading: 'Veridian Clinic Physicians',
+        specialistsSubheading: 'Board-certified family and internal medicine doctors offering both in-person and video follow-ups.',
+        servicesHeading: 'Medical Consultations & Diagnostics',
+        hoursHeading: 'Veridian Clinic Hours',
+        hours: [
+          { day: 'Monday – Friday', time: '08:00 AM – 06:00 PM' },
+          { day: 'Saturday', time: '09:30 AM – 02:30 PM' },
+          { day: 'Sunday', time: 'Closed' }
+        ],
+        highlights: [
+          '30- to 45-minute unhurried diagnostic and preventive health consultations',
+          'Structured lab panel reviews with plain-language written action summaries',
+          'Seamless in-clinic and telemedicine follow-up scheduling'
         ],
         previewTitle: 'Inside Veridian Family & Preventive Clinic',
-        previewDescription: 'Designed for calm clinical conversations, structured health summaries, and proactive long-term care.'
+        previewDescription: 'Private, acoustic-insulated consultation rooms designed for focused physician-patient conversations.'
       },
       beauty: {
         id: 'beauty',
         label: 'Cosmetologists',
-        shortLabel: 'Cosmetology Studio',
         badge: 'Atelier Solis Cosmetology & Skin Studio · Case Study',
-        title: 'Targeted cosmetology, <span class="text-rose-700">skin renewal, and brow care.</span>',
-        subtitle: 'Atelier Solis Cosmetology & Skin Studio combines custom skin therapies, brow architecture, and restorative aesthetic treatments in a calm, clinical-grade studio.',
+        title: 'Targeted cosmetology, <span class="text-rose-700 italic">skin renewal, and brow care.</span>',
+        subtitle: 'Atelier Solis Cosmetology & Skin Studio delivers custom barrier-first facials, brow architecture, and restorative aesthetic protocols.',
         bookLabel: 'Book Cosmetology Session',
-        practiceName: 'Atelier Solis Cosmetology & Skin Studio',
-        practiceTagline: 'Aesthetic Cosmetology, Brow Architecture & Skin Renewal',
-        heroImage: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
-        videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
-        accentClasses: {
-          pillBg: 'bg-rose-50 text-rose-800 border-rose-200',
-          btnBg: 'bg-rose-700 hover:bg-rose-800',
-          iconBg: 'bg-rose-700'
+        practiceTag: 'Atelier Solis Studio',
+        leadName: 'Elena Rostova',
+        leadRole: 'Senior Cosmetologist & Skin Renewal Specialist',
+        typicalDuration: '45 – 90 min',
+        hoursSummary: 'Tue – Sat: 10:00 AM – 08:00 PM',
+        accent: {
+          bg: 'bg-rose-700',
+          hover: 'hover:bg-rose-800',
+          badge: 'border-rose-200 bg-rose-50 text-rose-800',
+          text: 'text-rose-700'
         },
         specialistsHeading: 'Atelier Solis Cosmetologists',
-        specialistsSubheading: 'Licensed cosmetologists specializing in skin resurfacing, brow lamination, barrier rituals, and event styling.',
+        specialistsSubheading: 'Licensed cosmetologists specializing in barrier facial therapy, gentle resurfacing, brow lamination, and event styling.',
         servicesHeading: 'Cosmetology & Aesthetic Treatments',
         hoursHeading: 'Atelier Solis Studio Hours',
         hours: [
@@ -118,132 +601,951 @@
           { day: 'Sunday – Monday', time: 'Closed' }
         ],
         highlights: [
-          'In-depth skin-type, tone & tolerance consultations',
-          'Evidence-backed active & barrier-supportive protocols',
-          'Structured maintenance schedules & home-care guidance'
+          'Detailed skin-type, hydration, and sensitivity consultation prior to every session',
+          'Barrier-supportive clinical formulations tailored to seasonal skin needs',
+          'Personalized home-care routines and structured maintenance intervals'
         ],
         previewTitle: 'Inside Atelier Solis Cosmetology & Skin Studio',
-        previewDescription: 'Clean lighting, ergonomic treatment beds, and quiet suites built for focused cosmetology care.'
+        previewDescription: 'Warm, sunlit aesthetic suites with calibrated skin-analysis lighting and ergonomic treatment beds.'
       }
     };
 
     const PRACTITIONERS = [
-<!-- ... existing code ... -->
+      {
+        id: 'henrik-lindholm',
+        profession: 'dental',
+        practice: 'Northstar Dental Studio',
+        name: 'Dr. Henrik Lindholm, DDS',
+        role: 'Restorative & Implant Dentist',
+        experience: '12 yrs experience',
+        languages: 'English, Swedish',
+        availability: 'today',
+        nextSlot: 'Today, 4:30 PM',
+        bio: 'Specializes in biomimetic ceramic restorations, digital implant planning, and anxiety-free dental care.',
+        specialties: ['Ceramic Crowns', '3D Implant Planning', 'Comprehensive Exams'],
+        avatarPalette: { bg: '#e0f2fe', coat: '#ffffff', skin: '#f1c29b', hair: '#334155', accent: '#0369a1' }
+      },
+      {
+        id: 'sofia-markarian',
+        profession: 'dental',
+        practice: 'Northstar Dental Studio',
+        name: 'Dr. Sofia Markarian, DMD',
+        role: 'Preventive & Aligners Specialist',
+        experience: '9 yrs experience',
+        languages: 'English, Armenian, Russian',
+        availability: 'week',
+        nextSlot: 'Tomorrow, 10:15 AM',
+        bio: 'Focuses on clear aligner orthodontics, ultrasonic guided biofilm hygiene, and conservative enamel preservation.',
+        specialties: ['Clear Aligners', 'Guided Hygiene', 'Enamel Bonding'],
+        avatarPalette: { bg: '#e0f2fe', coat: '#ffffff', skin: '#e8b48a', hair: '#1e293b', accent: '#0284c7' }
+      },
       {
         id: 'claire-lindholm',
         profession: 'medical',
-        practice: 'Veridian Family & Preventive Clinic',
+        practice: 'Veridian Preventive Clinic',
         name: 'Dr. Claire Lindholm, MD',
-        role: 'Cardiometabolic & Executive Health',
-        experience: '10 yrs experience',
-        availability: 'week',
-        nextSlot: 'Thu, 11:15 AM',
-        bio: 'Helps patients interpret blood panels, metabolic markers, sleep/stress patterns, and travel health readiness.',
-        specialties: ['Metabolic & Lab Review', 'Travel & Vaccination Consult', 'Cardiometabolic'],
-        photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80'
+        role: 'Internal & Cardiometabolic Medicine',
+        experience: '11 yrs experience',
+        languages: 'English, French',
+        availability: 'today',
+        nextSlot: 'Today, 3:15 PM',
+        bio: 'Helps patients interpret comprehensive blood panels, metabolic markers, sleep health, and preventive risk profiles.',
+        specialties: ['Annual Wellness', 'Metabolic & Lab Review', 'Cardiometabolic'],
+        avatarPalette: { bg: '#d1fae5', coat: '#ffffff', skin: '#f3c6a5', hair: '#78350f', accent: '#047857' }
       },
-
-      // Cosmetologists
+      {
+        id: 'aram-gevorgyan',
+        profession: 'medical',
+        practice: 'Veridian Preventive Clinic',
+        name: 'Dr. Aram Gevorgyan, MD',
+        role: 'Family Medicine & Travel Health',
+        experience: '14 yrs experience',
+        languages: 'English, Armenian, Russian',
+        availability: 'week',
+        nextSlot: 'Thu, 11:30 AM',
+        bio: 'Provides primary care diagnostics, acute respiratory evaluations, and destination-specific travel medicine.',
+        specialties: ['Primary Care', 'Travel Vaccinations', 'Preventive Screening'],
+        avatarPalette: { bg: '#d1fae5', coat: '#ffffff', skin: '#dfa77d', hair: '#0f172a', accent: '#059669' }
+      },
       {
         id: 'elena-rostova',
         profession: 'beauty',
-        practice: 'Atelier Solis Cosmetology & Skin Studio',
+        practice: 'Atelier Solis Studio',
         name: 'Elena Rostova',
-        role: 'Senior Cosmetologist & Color Specialist',
+        role: 'Senior Cosmetologist & Skin Specialist',
         experience: '8 yrs experience',
+        languages: 'English, Russian',
         availability: 'today',
-        nextSlot: 'Today, 5:00 PM',
-        bio: 'Provides tailored hair-color cosmetology, tonal glosses, and scalp-safe styling matched to client goals.',
-        specialties: ['Color Cosmetology & Gloss', 'Occasion Styling', 'Tone & Shine'],
-        photo: 'https://images.unsplash.com/photo-1580618672540-eb1a21149d97?auto=format&fit=crop&w=800&q=80'
+        nextSlot: 'Today, 5:15 PM',
+        bio: 'Specializes in barrier-repair facials, gentle enzymatic resurfacing, and customized seasonal skin regimens.',
+        specialties: ['Barrier Facial Therapy', 'Enzymatic Renewal', 'Skin Mapping'],
+        avatarPalette: { bg: '#ffe4e6', coat: '#fff1f2', skin: '#f5cbb0', hair: '#92400e', accent: '#be123c' }
       },
       {
         id: 'maya-chen',
         profession: 'beauty',
-        practice: 'Atelier Solis Cosmetology & Skin Studio',
+        practice: 'Atelier Solis Studio',
         name: 'Maya Chen',
-        role: 'Aesthetic Cosmetologist & Brow Specialist',
+        role: 'Aesthetic Cosmetologist & Brow Artist',
         experience: '7 yrs experience',
+        languages: 'English, Mandarin',
         availability: 'week',
         nextSlot: 'Wed, 1:30 PM',
-        bio: 'Focuses on brow lamination, lash lifting, and calming skin-barrier facials for sensitive and reactive skin.',
-        specialties: ['Brow Lamination & Tint', 'Barrier Facial Therapy', 'Lash Lift'],
-        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'
+        bio: 'Focuses on precision brow lamination, lash lifting, and calming lymphatic facial treatments for sensitive skin.',
+        specialties: ['Brow Lamination & Tint', 'Lash Lift', 'Occasion Cosmetology'],
+        avatarPalette: { bg: '#ffe4e6', coat: '#fff1f2', skin: '#ecc09c', hair: '#18181b', accent: '#e11d48' }
       }
     ];
 
     const SERVICES = [
-<!-- ... existing code ... -->
+      // Dental
       {
-        id: 'travel-vaccines',
+        id: 'dental-exam-3d',
+        profession: 'dental',
+        title: 'Comprehensive Exam & 3D Digital Scan',
+        duration: '60 min',
+        price: '$145 est.',
+        summary: 'Full periodontal charting, low-dose digital imaging, intraoral scan, and personalized oral care plan.'
+      },
+      {
+        id: 'guided-hygiene',
+        profession: 'dental',
+        title: 'Ultrasonic Guided Biofilm Cleaning',
+        duration: '45 min',
+        price: '$125 est.',
+        summary: 'Gentle warm-water ultrasonic plaque removal, airflow polishing, and enamel desensitizing treatment.'
+      },
+      {
+        id: 'clear-aligners',
+        profession: 'dental',
+        title: 'Clear Aligner Digital Simulation',
+        duration: '45 min',
+        price: '$95 est.',
+        summary: '3D bite assessment and digital tooth-movement preview for discreet orthodontic alignment.'
+      },
+      {
+        id: 'ceramic-restoration',
+        profession: 'dental',
+        title: 'Biomimetic Ceramic Restoration Consult',
+        duration: '50 min',
+        price: '$160 est.',
+        summary: 'Conservative shade-matched ceramic inlay, onlay, or crown evaluation using digital impressions.'
+      },
+      // Medical
+      {
+        id: 'executive-wellness',
         profession: 'medical',
-        title: 'Travel & Vaccination Consult',
+        title: 'Comprehensive Preventive Wellness Check',
+        duration: '45 min',
+        price: '$180 est.',
+        summary: 'In-depth medical history, cardiovascular and metabolic risk review, and tailored screening roadmap.'
+      },
+      {
+        id: 'lab-panel-review',
+        profession: 'medical',
+        title: 'Diagnostic Lab Panel & Biomarker Review',
+        duration: '30 min',
+        price: '$130 est.',
+        summary: 'Structured walkthrough of blood chemistry, lipid, thyroid, and vitamin markers with written summary.'
+      },
+      {
+        id: 'acute-consult',
+        profession: 'medical',
+        title: 'Same-Week Acute & General Consultation',
+        duration: '30 min',
+        price: '$115 est.',
+        summary: 'Focused evaluation for non-emergency symptoms, prescription review, and specialist referrals.'
+      },
+      {
+        id: 'travel-medicine',
+        profession: 'medical',
+        title: 'Travel Health & Immunization Consult',
         duration: '30 min',
         price: '$110 est.',
-        summary: 'Destination-specific immunization guidance, itinerary risk review, and travel health kit advice.'
+        summary: 'Destination-specific vaccination guidance, preventive prophylaxis, and travel health kit planning.'
       },
-
-      // Cosmetology Services
+      // Cosmetology
       {
-        id: 'balayage-gloss',
+        id: 'barrier-facial',
         profession: 'beauty',
-        title: 'Custom Color & Gloss Session',
-        duration: '150 min',
-        price: '$240 est.',
-        summary: 'Tailored lightening and conditioning gloss formulated for even tone and shine.'
+        title: 'Custom Barrier-Repair Facial Therapy',
+        duration: '60 min',
+        price: '$135 est.',
+        summary: 'Skin-type diagnostics, gentle enzymatic cleanse, hydrating infusion, and calming facial massage.'
       },
       {
         id: 'brow-lamination',
         profession: 'beauty',
-        title: 'Brow Lamination & Tint',
+        title: 'Brow Architecture, Lamination & Tint',
         duration: '45 min',
         price: '$85 est.',
-        summary: 'Structured brow shaping, lifting, and custom tinting for balanced facial framing.'
+        summary: 'Precision brow mapping, keratin lamination lift, and custom-blended tint for natural symmetry.'
       },
       {
-        id: 'barrier-facial',
+        id: 'skin-renewal-peel',
         profession: 'beauty',
-        title: 'Barrier Facial Therapy',
-        duration: '60 min',
-        price: '$135 est.',
-        summary: 'Soothing cleanse, hydrating infusion, and gentle massage to calm skin texture.'
+        title: 'Gentle Botanical Resurfacing Ritual',
+        duration: '50 min',
+        price: '$150 est.',
+        summary: 'Low-downtime PHA/lactic resurfacing paired with LED red-light recovery for smooth radiance.'
       },
       {
-        id: 'bridal-styling',
+        id: 'occasion-cosmetology',
         profession: 'beauty',
-        title: 'Event & Occasion Cosmetology',
+        title: 'Event & Occasion Cosmetology Prep',
         duration: '75 min',
-        price: '$160 est.',
-        summary: 'Long-wear styling and makeup preparation tailored to event lighting and schedule.'
+        price: '$165 est.',
+        summary: 'Depuffing cryo-sculpting prep and luminous long-wear makeup tailored to event lighting.'
       }
     ];
 
+    const SUITE_TOURS = {
+      dental: {
+        caption: 'Live Ambient Room Telemetry & Layout Preview — Northstar Dental Suite 01',
+        accent: '#38bdf8',
+        specs: [
+          '3D intraoral scanner & chairside high-definition diagnostic monitor',
+          'Medical-grade HEPA H14 air purification (12 air changes/hour)',
+          'Daylight-calibrated 5000K color-matching illumination'
+        ]
+      },
+      medical: {
+        caption: 'Live Ambient Room Telemetry & Layout Preview — Veridian Consultation Room B',
+        accent: '#34d399',
+        specs: [
+          'Acoustic-insulated walls for complete clinical privacy',
+          'Dual-screen diagnostic station for shared lab & imaging review',
+          'Integrated telemedicine camera & vital-signs telemetry'
+        ]
+      },
+      beauty: {
+        caption: 'Live Ambient Room Telemetry & Layout Preview — Atelier Solis Aesthetic Suite 03',
+        accent: '#fb7185',
+        specs: [
+          'Heated ergonomic aesthetic bed with multi-zone positioning',
+          'Calibrated dermal analysis lamp & ultrasonic steamer',
+          'Warm circadian ambient lighting & aromatherapy diffuser'
+        ]
+      }
+    };
+
     const TIME_SLOTS = ['09:30 AM', '11:15 AM', '02:30 PM', '04:45 PM'];
-<!-- ... existing code ... -->
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let activeProfession = 'all';
+    let activeAvailability = 'all';
+    let activeSuite = 'dental';
+    let selectedTimeSlot = TIME_SLOTS[0];
+    let canvasAnimating = true;
+
+    // =========================================================================
+    // 3. SELF-CONTAINED INLINE SVG GENERATORS (Zero Broken Images!)
+    // =========================================================================
+    function createPractitionerAvatarSVG(p) {
+      const c = p.avatarPalette;
+      const badgeIcon =
+        p.profession === 'dental'
+          ? `<path d="M12 7c-2.2 0-3.5 1.4-3.5 3.4 0 1.6.7 3.1 1.2 4.8.3.9 1.1.9 1.4 0l.9-2.5.9 2.5c.3.9 1.1.9 1.4 0 .5-1.7 1.2-3.2 1.2-4.8C15.5 8.4 14.2 7 12 7z" fill="${c.accent}"/>`
+          : p.profession === 'medical'
+          ? `<path d="M11 7h2v4h4v2h-4v4h-2v-4H7v-2h4V7z" fill="${c.accent}"/>`
+          : `<path d="M12 6l1.6 3.8L17.5 11l-3.9 1.2L12 16l-1.6-3.8L6.5 11l3.9-1.2L12 6z" fill="${c.accent}"/>`;
+
+      return `
+        <svg viewBox="0 0 120 120" class="w-16 h-16 rounded-2xl shrink-0 border border-slate-200/80 shadow-xs" aria-hidden="true">
+          <rect width="120" height="120" rx="20" fill="${c.bg}" />
+          <!-- Shoulders / Clinical Coat -->
+          <path d="M22 118c2-22 18-34 38-34s36 12 38 34H22z" fill="${c.coat}" />
+          <path d="M46 84l14 18 14-18" fill="none" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Neck & Head -->
+          <rect x="52" y="66" width="16" height="18" rx="7" fill="${c.skin}" />
+          <circle cx="60" cy="48" r="21" fill="${c.skin}" />
+          <!-- Hair -->
+          <path d="M39 46c0-13 9-23 21-23s21 10 21 23c-3-7-10-11-21-11s-18 4-21 11z" fill="${c.hair}" />
+          <!-- Eyes & Smile -->
+          <circle cx="53" cy="48" r="2" fill="#1e293b" />
+          <circle cx="67" cy="48" r="2" fill="#1e293b" />
+          <path d="M55 56c3 2.5 7 2.5 10 0" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round" />
+          <!-- Specialty Corner Emblem -->
+          <circle cx="96" cy="24" r="14" fill="#ffffff" />
+          <g transform="translate(84, 12)">${badgeIcon}</g>
+        </svg>
+      `;
+    }
+
+    function createHeroIllustrationSVG(profId) {
+      if (profId === 'dental') {
+        return `
+          <svg viewBox="0 0 360 180" class="w-full h-44" aria-hidden="true">
+            <rect x="12" y="14" width="336" height="152" rx="16" fill="#f0f9ff" stroke="#bae6fd" />
+            <!-- 3D Tooth Scan Wireframe Card -->
+            <rect x="28" y="30" width="130" height="120" rx="12" fill="#ffffff" stroke="#e0f2fe" />
+            <path d="M93 52c-15 0-24 9-24 23 0 11 5 22 8 34 2 6 7 6 9 0l7-18 7 18c2 6 7 6 9 0 3-12 8-23 8-34 0-14-9-23-24-23z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <line x1="62" y1="82" x2="124" y2="82" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="93" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1" font-family="Plus Jakarta Sans, sans-serif">3D INTRAORAL SCAN</text>
+            <!-- Diagnostic Metrics -->
+            <rect x="174" y="30" width="158" height="34" rx="9" fill="#ffffff" stroke="#e2e8f0" />
+            <circle cx="192" cy="47" r="6" fill="#0284c7" />
+            <text x="206" y="51" font-size="11" font-weight="600" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Enamel Integrity: 98%</text>
+
+            <rect x="174" y="73" width="158" height="34" rx="9" fill="#ffffff" stroke="#e2e8f0" />
+            <circle cx="192" cy="90" r="6" fill="#10b981" />
+            <text x="206" y="94" font-size="11" font-weight="600" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Guided Biofilm Ready</text>
+
+            <rect x="174" y="116" width="158" height="34" rx="9" fill="#0369a1" />
+            <text x="253" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">Northstar Suite 01 · Open</text>
+          </svg>
+        `;
+      }
+      if (profId === 'medical') {
+        return `
+          <svg viewBox="0 0 360 180" class="w-full h-44" aria-hidden="true">
+            <rect x="12" y="14" width="336" height="152" rx="16" fill="#ecfdf5" stroke="#a7f3d0" />
+            <!-- Pulse & Biomarker Panel -->
+            <rect x="28" y="30" width="165" height="120" rx="12" fill="#ffffff" stroke="#d1fae5" />
+            <polyline points="42,95 66,95 76,68 88,118 100,80 110,95 178,95" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="42" y="50" font-size="10" font-weight="700" fill="#047857" font-family="Plus Jakarta Sans, sans-serif">CARDIOMETABOLIC PANEL</text>
+            <text x="42" y="136" font-size="10" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">Resting Rhythm · Optimal</text>
+
+            <rect x="206" y="30" width="126" height="55" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="220" y="51" font-size="10" font-weight="600" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">CONSULT LENGTH</text>
+            <text x="220" y="71" font-size="15" font-weight="700" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">45 Minutes</text>
+
+            <rect x="206" y="95" width="126" height="55" rx="10" fill="#047857" />
+            <text x="220" y="116" font-size="10" font-weight="600" fill="#a7f3d0" font-family="Plus Jakarta Sans, sans-serif">FOLLOW-UP</text>
+            <text x="220" y="136" font-size="14" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">Clinic or Video</text>
+          </svg>
+        `;
+      }
+      if (profId === 'beauty') {
+        return `
+          <svg viewBox="0 0 360 180" class="w-full h-44" aria-hidden="true">
+            <rect x="12" y="14" width="336" height="152" rx="16" fill="#fff1f2" stroke="#fecdd3" />
+            <!-- Skin Hydration & Protocol Card -->
+            <rect x="28" y="30" width="145" height="120" rx="12" fill="#ffffff" stroke="#ffe4e6" />
+            <circle cx="100" cy="82" r="30" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+            <path d="M100 64c8 10 12 16 12 22a12 12 0 01-24 0c0-6 4-12 12-22z" fill="#fb7185" />
+            <text x="100" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c" font-family="Plus Jakarta Sans, sans-serif">BARRIER HYDRATION</text>
+
+            <rect x="186" y="30" width="146" height="34" rx="9" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="200" y="51" font-size="11" font-weight="600" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">pH-Balanced Formulations</text>
+
+            <rect x="186" y="73" width="146" height="34" rx="9" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="200" y="94" font-size="11" font-weight="600" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Brow &amp; Skin Mapping</text>
+
+            <rect x="186" y="116" width="146" height="34" rx="9" fill="#be123c" />
+            <text x="259" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">Atelier Solis · Suite 03</text>
+          </svg>
+        `;
+      }
+      // Default 'all' multi-discipline overview
+      return `
+        <svg viewBox="0 0 360 180" class="w-full h-44" aria-hidden="true">
+          <rect x="12" y="14" width="336" height="152" rx="16" fill="#f0fdfa" stroke="#99f6e4" />
+          <rect x="26" y="30" width="96" height="120" rx="12" fill="#ffffff" stroke="#bae6fd" />
+          <circle cx="74" cy="66" r="16" fill="#e0f2fe" />
+          <text x="74" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1" font-family="Plus Jakarta Sans, sans-serif">DDS</text>
+          <text x="74" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Dentists</text>
+          <text x="74" y="122" text-anchor="middle" font-size="9.5" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">3D &amp; Restorative</text>
+
+          <rect x="132" y="30" width="96" height="120" rx="12" fill="#ffffff" stroke="#a7f3d0" />
+          <circle cx="180" cy="66" r="16" fill="#d1fae5" />
+          <text x="180" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#047857" font-family="Plus Jakarta Sans, sans-serif">MD</text>
+          <text x="180" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Doctors</text>
+          <text x="180" y="122" text-anchor="middle" font-size="9.5" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">Preventive Care</text>
+
+          <rect x="238" y="30" width="96" height="120" rx="12" fill="#ffffff" stroke="#fecdd3" />
+          <circle cx="286" cy="66" r="16" fill="#ffe4e6" />
+          <text x="286" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c" font-family="Plus Jakarta Sans, sans-serif">✦</text>
+          <text x="286" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Cosmetology</text>
+          <text x="286" y="122" text-anchor="middle" font-size="9.5" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">Skin &amp; Brows</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. RENDER FUNCTIONS
+    // =========================================================================
+    function renderProfessionTabs() {
+      const container = document.getElementById('professionTabs');
+      const items = Object.values(PROFESSIONS);
+      container.innerHTML = items
+        .map((p) => {
+          const isActive = p.id === activeProfession;
+          const classes = isActive
+            ? `${p.accent.bg} text-white shadow-xs`
+            : 'bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900';
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-prof="${p.id}"
+              class="prof-tab px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${classes}">
+              ${p.label}
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.prof-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeProfession = btn.dataset.prof;
+          if (activeProfession !== 'all') {
+            activeSuite = activeProfession;
+          }
+          renderAll();
+        });
+      });
+    }
+
+    function renderHeroAndInfo() {
+      const prof = PROFESSIONS[activeProfession];
+      const logoBox = document.getElementById('brandLogoBox');
+      const navBookBtn = document.getElementById('navBookBtn');
+      const heroPrimaryBookBtn = document.getElementById('heroPrimaryBookBtn');
+      const spotlightQuickBookBtn = document.getElementById('spotlightQuickBookBtn');
+      const bottomBookBtn = document.getElementById('bottomBookBtn');
+
+      // Update Accent Colors
+      logoBox.className = `w-10 h-10 rounded-xl ${prof.accent.bg} text-white flex items-center justify-center shadow-sm transition-colors duration-300`;
+      navBookBtn.className = `rounded-xl ${prof.accent.bg} ${prof.accent.hover} text-white text-sm font-semibold px-4 py-2.5 shadow-sm transition-all duration-200 cursor-pointer`;
+      heroPrimaryBookBtn.className = `rounded-xl ${prof.accent.bg} ${prof.accent.hover} text-white font-semibold px-6 py-3.5 text-sm sm:text-base shadow-sm transition-all cursor-pointer`;
+      heroPrimaryBookBtn.textContent = prof.bookLabel;
+      spotlightQuickBookBtn.className = `font-bold ${prof.accent.text} hover:underline cursor-pointer`;
+      bottomBookBtn.className = `text-sm font-bold ${prof.accent.text} hover:underline cursor-pointer`;
+
+      // Update Hero Copy
+      const heroBadge = document.getElementById('heroBadge');
+      heroBadge.className = `inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold mb-5 ${prof.accent.badge}`;
+      heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-current"></span><span>${prof.badge}</span>`;
+
+      document.getElementById('heroTitle').innerHTML = prof.title;
+      document.getElementById('heroSubtitle').textContent = prof.subtitle;
+
+      // Update Hero Stats
       const statsData =
         prof.id === 'dental'
           ? [
               { val: '2 Clinicians', lbl: 'DDS & DMD Specialists' },
               { val: '3D Digital', lbl: 'Scans & Aligners' },
-              { val: '4 Core Care', lbl: 'Restorative & Hygiene' }
+              { val: '4 Treatments', lbl: 'Restorative & Hygiene' }
             ]
           : prof.id === 'medical'
           ? [
-              { val: '2 Physicians', lbl: 'Internal & Preventive' },
-              { val: 'In-Person + Video', lbl: 'Flexible Consults' },
-              { val: 'Evidence-Led', lbl: 'Lab & Risk Reviews' }
+              { val: '2 Physicians', lbl: 'Internal & Family MD' },
+              { val: 'Clinic + Video', lbl: 'Flexible Follow-Ups' },
+              { val: '45-Min Visits', lbl: 'Unhurried Consults' }
             ]
           : prof.id === 'beauty'
           ? [
-              { val: '2 Cosmetologists', lbl: 'Skin, Brows & Color' },
-              { val: 'Tailored Plans', lbl: 'Custom Protocols' },
-              { val: 'Barrier-First', lbl: 'Gentle Techniques' }
+              { val: '2 Specialists', lbl: 'Licensed Cosmetologists' },
+              { val: 'Barrier-First', lbl: 'Custom Skin Protocols' },
+              { val: '4 Treatments', lbl: 'Facials, Brows & Prep' }
             ]
           : [
               { val: '6 Specialists', lbl: 'Dental, Medical & Cosmetology' },
-              { val: '12 Services', lbl: 'Structured Care Menu' },
-              { val: 'Instant Request', lbl: 'Live Slot Preview' }
+              { val: '12 Services', lbl: 'Transparent Duration & Fees' },
+              { val: 'Instant Request', lbl: 'Live Slot Reservation' }
             ];
 
       document.getElementById('heroStats').innerHTML = statsData
-<!-- ... existing code ... -->
+        .map(
+          (s) => `
+          <div>
+            <strong class="font-display text-2xl sm:text-3xl text-slate-900 block leading-none">${s.val}</strong>
+            <span class="text-xs text-slate-500 mt-1 block">${s.lbl}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      // Update Spotlight Card
+      const spotlightTag = document.getElementById('spotlightPracticeTag');
+      spotlightTag.className = `text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg ${prof.accent.badge}`;
+      spotlightTag.textContent = prof.practiceTag;
+      document.getElementById('heroIllustrationWrap').innerHTML = createHeroIllustrationSVG(prof.id);
+      document.getElementById('spotlightLeadName').textContent = prof.leadName;
+      document.getElementById('spotlightLeadRole').textContent = prof.leadRole;
+      document.getElementById('spotlightDuration').textContent = prof.typicalDuration;
+      document.getElementById('spotlightHours').textContent = prof.hoursSummary;
+
+      // Update Section Headings & Info Cards
+      document.getElementById('specialistsHeading').textContent = prof.specialistsHeading;
+      document.getElementById('specialistsSubheading').textContent = prof.specialistsSubheading;
+      document.getElementById('servicesHeading').textContent = prof.servicesHeading;
+      document.getElementById('previewTitle').textContent = prof.previewTitle;
+      document.getElementById('previewDescription').textContent = prof.previewDescription;
+      document.getElementById('hoursHeading').textContent = prof.hoursHeading;
+
+      document.getElementById('hoursList').innerHTML = prof.hours
+        .map(
+          (h) => `
+          <div class="py-3 flex items-center justify-between">
+            <span class="font-medium text-slate-700">${h.day}</span>
+            <span class="font-semibold text-slate-900">${h.time}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('highlightsList').innerHTML = prof.highlights
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span>${item}</span>
+          </li>
+        `
+        )
+        .join('');
+    }
+
+    function renderPractitioners() {
+      const grid = document.getElementById('practitionersGrid');
+      const filtered = PRACTITIONERS.filter((p) => {
+        const matchProf = activeProfession === 'all' || p.profession === activeProfession;
+        const matchAvail = activeAvailability === 'all' || p.availability === activeAvailability;
+        return matchProf && matchAvail;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-slate-600 font-medium">No specialists match the selected availability filter. Try switching to "All Upcoming Slots".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((p) => {
+          const profMeta = PROFESSIONS[p.profession];
+          return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5 transition-all">
+            <div>
+              <div class="flex items-start gap-4 mb-4">
+                ${createPractitionerAvatarSVG(p)}
+                <div class="min-w-0">
+                  <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border mb-1.5 ${profMeta.accent.badge}">
+                    ${p.practice}
+                  </span>
+                  <h3 class="text-lg font-bold text-slate-900 leading-snug">${p.name}</h3>
+                  <p class="text-xs font-semibold text-slate-600">${p.role}</p>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">${p.bio}</p>
+
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                ${p.specialties
+                  .map(
+                    (sp) =>
+                      `<span class="text-xs font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">${sp}</span>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-500">
+                <span>${p.experience} · ${p.languages}</span>
+                <span class="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Next: ${p.nextSlot}</span>
+              </div>
+
+              <button
+                type="button"
+                data-book-practitioner="${p.id}"
+                class="w-full rounded-xl ${profMeta.accent.bg} ${profMeta.accent.hover} text-white font-semibold py-2.5 text-xs sm:text-sm transition-colors cursor-pointer">
+                Book with ${p.name.split(',')[0]}
+              </button>
+            </div>
+          </article>
+        `;
+        })
+        .join('');
+
+      grid.querySelectorAll('[data-book-practitioner]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prac = PRACTITIONERS.find((item) => item.id === btn.dataset.bookPractitioner);
+          if (prac) {
+            openBookingModal({ profession: prac.profession, practitionerId: prac.id });
+          }
+        });
+      });
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = SERVICES.filter(
+        (s) => activeProfession === 'all' || s.profession === activeProfession
+      );
+
+      grid.innerHTML = filtered
+        .map((s) => {
+          const profMeta = PROFESSIONS[s.profession];
+          return `
+          <div class="rounded-2xl border border-slate-200 bg-[#faf9f6] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-slate-300 transition-colors">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${profMeta.accent.badge}">
+                  ${profMeta.label}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">${s.duration}</span>
+                <span class="text-xs font-bold text-slate-800 bg-white border border-slate-200 px-2 py-0.5 rounded">${s.price}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">${s.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">${s.summary}</p>
+            </div>
+
+            <button
+              type="button"
+              data-book-service="${s.id}"
+              class="shrink-0 rounded-xl bg-white hover:bg-slate-900 text-slate-900 hover:text-white border border-slate-300 hover:border-slate-900 font-semibold px-4 py-2.5 text-xs sm:text-sm transition-colors cursor-pointer">
+              Select Service
+            </button>
+          </div>
+        `;
+        })
+        .join('');
+
+      grid.querySelectorAll('[data-book-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const srv = SERVICES.find((item) => item.id === btn.dataset.bookService);
+          if (srv) {
+            openBookingModal({ profession: srv.profession, serviceId: srv.id });
+          }
+        });
+      });
+    }
+
+    function updateSuiteTourUI() {
+      const tour = SUITE_TOURS[activeSuite] || SUITE_TOURS.dental;
+      document.getElementById('canvasCaption').textContent = tour.caption;
+      document.getElementById('suiteSpecsList').innerHTML = tour.specs
+        .map(
+          (spec) => `
+          <li class="flex items-start gap-2">
+            <span class="text-teal-400 font-bold">•</span>
+            <span>${spec}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.suite-tab-btn').forEach((btn) => {
+        const isCurrent = btn.dataset.suite === activeSuite;
+        btn.className = isCurrent
+          ? 'suite-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white transition-colors cursor-pointer'
+          : 'suite-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-colors cursor-pointer';
+      });
+    }
+
+    function renderAll() {
+      renderProfessionTabs();
+      renderHeroAndInfo();
+      renderPractitioners();
+      renderServices();
+      updateSuiteTourUI();
+    }
+
+    // =========================================================================
+    // 5. HTML5 CANVAS AMBIENT SUITE VISUALIZER (Self-Contained, Responsive)
+    // =========================================================================
+    const canvas = document.getElementById('suiteCanvas');
+    const ctx = canvas.getContext('2d');
+    let animPhase = 0;
+
+    function resizeSuiteCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawSuiteScene() {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+
+      const tour = SUITE_TOURS[activeSuite] || SUITE_TOURS.dental;
+      ctx.clearRect(0, 0, width, height);
+
+      // Background architectural gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+      bgGrad.addColorStop(0, '#090d16');
+      bgGrad.addColorStop(1, '#111827');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+      const step = 32;
+      for (let x = 0; x < width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Ambient glowing radial light
+      const pulse = Math.sin(animPhase) * 14;
+      const glow = ctx.createRadialGradient(
+        width * 0.5,
+        height * 0.45,
+        10,
+        width * 0.5,
+        height * 0.45,
+        150 + pulse
+      );
+      glow.addColorStop(0, tour.accent + '33');
+      glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+
+      // Stylized Suite Blueprint Card inside Canvas
+      const boxW = Math.min(360, width - 48);
+      const boxH = 140;
+      const bx = (width - boxW) / 2;
+      const by = (height - boxH) / 2;
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = tour.accent + '88';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, boxW, boxH, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // Animated Waveform / Telemetry Line
+      ctx.strokeStyle = tour.accent;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i <= boxW - 40; i += 6) {
+        const px = bx + 20 + i;
+        const wave =
+          activeSuite === 'medical'
+            ? Math.sin(i * 0.08 + animPhase * 2) * 10
+            : Math.sin(i * 0.04 + animPhase * 1.4) * 7;
+        const py = by + 76 + wave;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Canvas Telemetry Labels
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+      const suiteTitle =
+        activeSuite === 'dental'
+          ? 'Northstar Suite 01 · 3D Digital Imaging Active'
+          : activeSuite === 'medical'
+          ? 'Veridian Room B · Acoustic Privacy & Diagnostics'
+          : 'Atelier Solis Suite 03 · Circadian Dermal Lighting';
+      ctx.fillText(suiteTitle, bx + 20, by + 34);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Air Filtration: HEPA H14 · Ambient Temp: 21.5°C · Sanitized', bx + 20, by + 118);
+
+      if (canvasAnimating) {
+        animPhase += 0.03;
+      }
+      requestAnimationFrame(drawSuiteScene);
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE BOOKING MODAL LOGIC
+    // =========================================================================
+    const bookingModal = document.getElementById('bookingModal');
+    const bookingProfessionSel = document.getElementById('bookingProfession');
+    const bookingPractitionerSel = document.getElementById('bookingPractitioner');
+    const bookingServiceSel = document.getElementById('bookingService');
+    const bookingDateInput = document.getElementById('bookingDate');
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingConfirmation = document.getElementById('bookingConfirmation');
+    const formErrorBox = document.getElementById('formErrorBox');
+
+    function setDefaultDate() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const yyyy = tomorrow.getFullYear();
+      const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+      const dd = String(tomorrow.getDate()).padStart(2, '0');
+      const formatted = `${yyyy}-${mm}-${dd}`;
+      bookingDateInput.min = formatted;
+      if (!bookingDateInput.value) {
+        bookingDateInput.value = formatted;
+      }
+    }
+
+    function populateModalDropdowns(profKey, preselectPracId = null, preselectServiceId = null) {
+      const validProf = profKey === 'all' ? 'dental' : profKey;
+      bookingProfessionSel.value = validProf;
+
+      const pracs = PRACTITIONERS.filter((p) => p.profession === validProf);
+      bookingPractitionerSel.innerHTML = pracs
+        .map((p) => `<option value="${p.id}">${p.name} (${p.nextSlot})</option>`)
+        .join('');
+      if (preselectPracId && pracs.some((p) => p.id === preselectPracId)) {
+        bookingPractitionerSel.value = preselectPracId;
+      }
+
+      const srvs = SERVICES.filter((s) => s.profession === validProf);
+      bookingServiceSel.innerHTML = srvs
+        .map((s) => `<option value="${s.id}">${s.title} — ${s.duration} (${s.price})</option>`)
+        .join('');
+      if (preselectServiceId && srvs.some((s) => s.id === preselectServiceId)) {
+        bookingServiceSel.value = preselectServiceId;
+      }
+    }
+
+    function renderTimeSlotPills() {
+      const wrap = document.getElementById('timeSlotsWrap');
+      wrap.innerHTML = TIME_SLOTS.map((slot) => {
+        const active = slot === selectedTimeSlot;
+        return `
+          <button
+            type="button"
+            data-slot="${slot}"
+            class="slot-pill py-2 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              active
+                ? 'bg-teal-700 text-white border-teal-700'
+                : 'bg-white text-slate-700 border-slate-300 hover:border-slate-400'
+            }">
+            ${slot}
+          </button>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('.slot-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTimeSlot = btn.dataset.slot;
+          renderTimeSlotPills();
+        });
+      });
+    }
+
+    function openBookingModal(opts = {}) {
+      const targetProf = opts.profession || (activeProfession === 'all' ? 'dental' : activeProfession);
+      setDefaultDate();
+      populateModalDropdowns(targetProf, opts.practitionerId || null, opts.serviceId || null);
+      renderTimeSlotPills();
+
+      formErrorBox.classList.add('hidden');
+      bookingForm.classList.remove('hidden');
+      bookingConfirmation.classList.add('hidden');
+
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Event Listeners
+    document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+      document.getElementById('demoBanner').classList.add('hidden');
+    });
+
+    document.getElementById('availFilter').addEventListener('change', (e) => {
+      activeAvailability = e.target.value;
+      renderPractitioners();
+    });
+
+    document.querySelectorAll('.suite-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSuite = btn.dataset.suite;
+        updateSuiteTourUI();
+      });
+    });
+
+    document.getElementById('toggleCanvasMotionBtn').addEventListener('click', (e) => {
+      canvasAnimating = !canvasAnimating;
+      e.target.textContent = canvasAnimating ? 'Pause Motion' : 'Resume Motion';
+    });
+
+    ['navBookBtn', 'heroPrimaryBookBtn', 'spotlightQuickBookBtn', 'bottomBookBtn'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => openBookingModal());
+    });
+
+    bookingProfessionSel.addEventListener('change', (e) => {
+      populateModalDropdowns(e.target.value);
+    });
+
+    ['closeModalBtn', 'cancelModalBtn', 'doneConfirmBtn'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', closeBookingModal);
+    });
+
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !bookingModal.classList.contains('hidden')) {
+        closeBookingModal();
+      }
+    });
+
+    document.getElementById('bookAnotherBtn').addEventListener('click', () => {
+      bookingForm.reset();
+      setDefaultDate();
+      populateModalDropdowns(bookingProfessionSel.value);
+      bookingConfirmation.classList.add('hidden');
+      bookingForm.classList.remove('hidden');
+    });
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('patientName').value.trim();
+      const contact = document.getElementById('patientContact').value.trim();
+      const dateVal = bookingDateInput.value;
+
+      if (!fullName || !contact || !dateVal) {
+        formErrorBox.textContent = 'Please fill in your full name, contact information, and preferred date.';
+        formErrorBox.classList.remove('hidden');
+        return;
+      }
+
+      formErrorBox.classList.add('hidden');
+      const prac = PRACTITIONERS.find((p) => p.id === bookingPractitionerSel.value);
+      const srv = SERVICES.find((s) => s.id === bookingServiceSel.value);
+      const prof = PROFESSIONS[bookingProfessionSel.value];
+      const refNum = 'CC-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('confirmRefCode').textContent = refNum;
+      document.getElementById('confirmSummaryCard').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">Specialty:</span><strong class="text-slate-900">${prof.label}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Specialist:</span><strong class="text-slate-900">${prac ? prac.name : ''}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Service:</span><strong class="text-slate-900">${srv ? srv.title : ''}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Date &amp; Time:</span><strong class="text-slate-900">${dateVal} at ${selectedTimeSlot}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Patient / Client:</span><strong class="text-slate-900">${fullName} (${contact})</strong></div>
+      `;
+
+      bookingForm.classList.add('hidden');
+      bookingConfirmation.classList.remove('hidden');
+    });
+
+    // Initialize Application
+    window.addEventListener('resize', resizeSuiteCanvas);
+    window.addEventListener('load', () => {
+      renderAll();
+      resizeSuiteCanvas();
+      drawSuiteScene();
+    });
+  </script>
+</body>
+</html>
